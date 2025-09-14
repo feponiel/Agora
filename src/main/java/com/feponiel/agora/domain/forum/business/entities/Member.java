@@ -1,6 +1,6 @@
 package com.feponiel.agora.domain.forum.business.entities;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 import com.feponiel.agora.core.entities.Entity;
 import com.feponiel.agora.core.types.Role;
@@ -20,8 +20,8 @@ public class Member extends Entity {
   private String bio;
   private Role role;
   private int reputation;
-  private final LocalDateTime createdAt;
-  private LocalDateTime updatedAt;
+  private final Instant createdAt;
+  private Instant updatedAt;
 
   @Builder
   private Member(
@@ -34,8 +34,8 @@ public class Member extends Entity {
     String bio,
     Role role,
     Integer reputation,
-    LocalDateTime createdAt,
-    LocalDateTime updatedAt
+    Instant createdAt,
+    Instant updatedAt
   ) {
     super(id);
     this.name = name;
@@ -46,7 +46,7 @@ public class Member extends Entity {
     this.bio = bio;
     this.role = (role != null) ? role : Role.DEFAULT;
     this.reputation = (reputation != null) ? reputation : 0;
-    this.createdAt = (createdAt != null) ? createdAt : LocalDateTime.now();
+    this.createdAt = (createdAt != null) ? createdAt : Instant.now();
     this.updatedAt = updatedAt;
   }
 
@@ -55,7 +55,7 @@ public class Member extends Entity {
   }
 
   protected void touch() {
-    this.updatedAt = LocalDateTime.now();
+    this.updatedAt = Instant.now();
   }
 
   public void changeName(String newName) {

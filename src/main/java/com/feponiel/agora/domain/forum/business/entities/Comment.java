@@ -1,6 +1,6 @@
 package com.feponiel.agora.domain.forum.business.entities;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 import com.feponiel.agora.core.entities.Entity;
 import com.feponiel.agora.core.valueobjects.UniqueEntityId;
@@ -12,25 +12,25 @@ import lombok.NonNull;
 public abstract class Comment extends Entity {
   private final UniqueEntityId authorId;
   private String content;
-  private final LocalDateTime createdAt;
-  private LocalDateTime updatedAt;
+  private final Instant createdAt;
+  private Instant updatedAt;
 
   protected Comment(
     @NonNull UniqueEntityId id,
     @NonNull UniqueEntityId authorId,
     @NonNull String content,
-    LocalDateTime createdAt,
-    LocalDateTime updatedAt
+    Instant createdAt,
+    Instant updatedAt
   ) {
     super(id);
     this.authorId = authorId;
     this.content = content;
-    this.createdAt = (createdAt != null) ? createdAt : LocalDateTime.now();
+    this.createdAt = (createdAt != null) ? createdAt : Instant.now();
     this.updatedAt = updatedAt;
   }
 
   protected void touch() {
-    this.updatedAt = LocalDateTime.now();
+    this.updatedAt = Instant.now();
   }
 
   public void editContent(String newContent) {

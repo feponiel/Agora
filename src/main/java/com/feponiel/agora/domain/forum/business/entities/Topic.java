@@ -1,6 +1,7 @@
 package com.feponiel.agora.domain.forum.business.entities;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 import com.feponiel.agora.core.entities.AggregateRoot;
 import com.feponiel.agora.core.resources.WatchedList;
@@ -22,8 +23,8 @@ public class Topic extends AggregateRoot {
   private WatchedList<TopicAttachment> attachments;
   private int votes;
   private boolean isClosed;
-  private final LocalDateTime createdAt;
-  private LocalDateTime updatedAt;
+  private final Instant createdAt;
+  private Instant updatedAt;
 
   @Builder
   private Topic(
@@ -37,8 +38,8 @@ public class Topic extends AggregateRoot {
     WatchedList<TopicAttachment> attachments,
     Integer votes,
     Boolean isClosed,
-    LocalDateTime createdAt,
-    LocalDateTime updatedAt
+    Instant createdAt,
+    Instant updatedAt
   ) {
     super(id);
     this.authorId = authorId;
@@ -50,7 +51,7 @@ public class Topic extends AggregateRoot {
     this.attachments = (attachments != null) ? attachments : new WatchedList<>();
     this.votes = (votes != null) ? votes : 0;
     this.isClosed = (isClosed != null) ? isClosed : false;
-    this.createdAt = (createdAt != null) ? createdAt : LocalDateTime.now();
+    this.createdAt = (createdAt != null) ? createdAt : Instant.now();
     this.updatedAt = updatedAt;
   }
 
@@ -59,7 +60,7 @@ public class Topic extends AggregateRoot {
   }
 
   private void touch() {
-    this.updatedAt = LocalDateTime.now();
+    this.updatedAt = Instant.now();
   }
 
   public String excerpt() {
@@ -69,7 +70,7 @@ public class Topic extends AggregateRoot {
   }
 
   public boolean isNew() {
-    return LocalDateTime.now().isBefore(this.createdAt.plusDays(3));
+    return Instant.now().isBefore(this.createdAt.plus(3, ChronoUnit.DAYS));
   }
 
   public void increaseVote() {

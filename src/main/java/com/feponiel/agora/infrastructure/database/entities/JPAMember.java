@@ -1,6 +1,6 @@
 package com.feponiel.agora.infrastructure.database.entities;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 import com.feponiel.agora.core.types.Role;
 
@@ -52,5 +52,5 @@ public class JPAMember {
   private Role roleCode;
 
   @Column(name = "created_at", nullable = false)
-  private LocalDateTime createdAt;
+  private Instant createdAt;
 }

@@ -1,6 +1,6 @@
 package com.feponiel.agora.domain.forum.business.entities;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 import com.feponiel.agora.core.entities.Entity;
 import com.feponiel.agora.core.resources.WatchedList;
@@ -17,8 +17,8 @@ public class Answer extends Entity {
   private String content;
   private WatchedList<AnswerAttachment> attachments;
   private int votes;
-  private final LocalDateTime createdAt;
-  private LocalDateTime updatedAt;
+  private final Instant createdAt;
+  private Instant updatedAt;
 
   @Builder
   private Answer(
@@ -28,8 +28,8 @@ public class Answer extends Entity {
     @NonNull String content,
     WatchedList<AnswerAttachment> attachments,
     Integer votes,
-    LocalDateTime createdAt,
-    LocalDateTime updatedAt
+    Instant createdAt,
+    Instant updatedAt
   ) {
     super(id);
     this.authorId = authorId;
@@ -37,7 +37,7 @@ public class Answer extends Entity {
     this.content = content;
     this.attachments = (attachments != null) ? attachments : new WatchedList<>();
     this.votes = (votes != null) ? votes : 0;
-    this.createdAt = (createdAt != null) ? createdAt : LocalDateTime.now();
+    this.createdAt = (createdAt != null) ? createdAt : Instant.now();
     this.updatedAt = updatedAt;
   }
 
@@ -46,7 +46,7 @@ public class Answer extends Entity {
   }
 
   private void touch() {
-    this.updatedAt = LocalDateTime.now();
+    this.updatedAt = Instant.now();
   }
 
   public String excerpt() {

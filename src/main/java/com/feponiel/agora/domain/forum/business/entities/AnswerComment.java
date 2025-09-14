@@ -1,6 +1,6 @@
 package com.feponiel.agora.domain.forum.business.entities;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 import com.feponiel.agora.core.valueobjects.UniqueEntityId;
 
@@ -18,8 +18,8 @@ public class AnswerComment extends Comment {
     @NonNull UniqueEntityId authorId,
     @NonNull String content,
     @NonNull UniqueEntityId answerId,
-    LocalDateTime createdAt,
-    LocalDateTime updatedAt
+    Instant createdAt,
+    Instant updatedAt
   ) {
     super(id, authorId, content, createdAt, updatedAt);
     this.answerId = answerId;
