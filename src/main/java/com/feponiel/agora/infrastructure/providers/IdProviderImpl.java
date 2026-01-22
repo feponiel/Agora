@@ -20,6 +20,11 @@ public class IdProviderImpl implements IdProvider {
   }
 
   @Override
+  public byte[] convertToBytes(String rawId) {
+    return Ulid.from(rawId).toBytes();
+  }
+
+  @Override
   public boolean isValid(byte[] idToCheck) {
     try {
       Ulid.from(idToCheck);
