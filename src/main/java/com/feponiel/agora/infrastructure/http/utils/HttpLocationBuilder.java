@@ -1,4 +1,4 @@
-package com.feponiel.agora.infrastructure.utils;
+package com.feponiel.agora.infrastructure.http.utils;
 
 import java.net.URI;
 
