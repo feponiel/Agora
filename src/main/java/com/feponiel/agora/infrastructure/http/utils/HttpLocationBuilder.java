@@ -4,7 +4,7 @@ import java.net.URI;
 
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-public class HttpLocationBuilder {
+public final class HttpLocationBuilder {
 
   public static URI fromResourceId(String resourceId) {
     return ServletUriComponentsBuilder
