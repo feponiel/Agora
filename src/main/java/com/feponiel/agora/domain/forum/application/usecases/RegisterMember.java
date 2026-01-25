@@ -18,7 +18,7 @@ public class RegisterMember {
   private final IdProvider idProvider;
   private final EncrypterProvider encrypterProvider;
 
-  public Member execute(String name, String username, String email, String password) throws MemberAlreadyExistsException {
+  public Member execute(String name, String username, String email, String password) {
     membersRepository.findByUsername(username)
       .ifPresent(_ -> {
         throw new MemberAlreadyExistsException("username");
