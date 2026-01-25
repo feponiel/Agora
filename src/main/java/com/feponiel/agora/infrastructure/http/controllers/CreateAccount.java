@@ -15,17 +15,14 @@ import com.feponiel.agora.infrastructure.http.payloads.CreateAccountPayload;
 import com.feponiel.agora.infrastructure.utils.HttpLocationBuilder;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/accounts")
+@RequiredArgsConstructor
 public class CreateAccount {
   private final RegisterMember registerMember;
   private final IdProvider idProvider;
-
-  public CreateAccount(RegisterMember registerMember, IdProvider idProvider) {
-    this.registerMember = registerMember;
-    this.idProvider = idProvider;
-  }
 
   @PostMapping
   public ResponseEntity<?> handle(@RequestBody @Valid CreateAccountPayload payload) {
