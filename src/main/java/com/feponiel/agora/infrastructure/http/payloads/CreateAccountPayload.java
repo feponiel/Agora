@@ -3,7 +3,13 @@ package com.feponiel.agora.infrastructure.http.payloads;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class CreateAccountPayload {
   
   @NotBlank(message = "The name is required!")
@@ -21,29 +27,4 @@ public class CreateAccountPayload {
   @NotBlank(message = "The password is required!")
   @Size(min = 8, message = "Password must have at least 8 characters!")
   private String password;
-
-  public CreateAccountPayload() {}
-
-  public CreateAccountPayload(String name, String username, String email, String password) {
-    this.name = name;
-    this.username = username;
-    this.email = email;
-    this.password = password;
-  }
-
-  public String getName() {
-    return this.name;
-  }
-
-  public String getUsername() {
-    return this.username;
-  }
-
-  public String getEmail() {
-    return this.email;
-  }
-
-  public String getPassword() {
-    return this.password;
-  }
 }
