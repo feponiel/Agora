@@ -1,7 +1,5 @@
 package com.feponiel.agora.domain.forum.application.usecases;
 
-import java.util.Optional;
-
 import org.springframework.stereotype.Service;
 
 import com.feponiel.agora.core.valueobjects.UniqueEntityId;
@@ -21,16 +19,15 @@ public class RegisterMember {
   private final EncrypterProvider encrypterProvider;
 
   public Member execute(String name, String username, String email, String password) throws MemberAlreadyExistsException {
-    Optional<Member> memberWithSameUsername = membersRepository.findByUsername(username);
-    Optional<Member> memberWithSameEmail = membersRepository.findByEmail(email);
+    membersRepository.findByUsername(username)
+      .ifPresent(_ -> {
+        throw new MemberAlreadyExistsException("username");
+      });
 
-    if (memberWithSameUsername.isPresent()) {
-      throw new MemberAlreadyExistsException("username");
-    }
-
-    if (memberWithSameEmail.isPresent()) {
-      throw new MemberAlreadyExistsException("email");
-    }
+    membersRepository.findByEmail(email)
+      .ifPresent(_ -> {
+        throw new MemberAlreadyExistsException("email");
+      });
 
     Member member = Member.create()
       .id(UniqueEntityId.create(idProvider))
