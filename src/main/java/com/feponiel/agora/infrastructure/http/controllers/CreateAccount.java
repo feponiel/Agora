@@ -28,19 +28,13 @@ public class CreateAccount {
 
   @PostMapping
   public ResponseEntity<?> handle(@RequestBody @Valid CreateAccountPayload payload) {
-    final var result = this.registerMember.execute(
+    final var member = this.registerMember.execute(
       payload.getName(),
       payload.getUsername(),
       payload.getEmail(),
       payload.getPassword()
     );
-
-    if (result.isLeft()) {
-      final var error = result.getLeft();
-      throw error;
-    }
-
-    final var member = result.getRight();
+    
     final String memberIdToString = idProvider.convertToString(member.getId().getValue());
 
     URI location = HttpLocationBuilder.fromResourceId(memberIdToString);

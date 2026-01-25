@@ -4,8 +4,6 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
-import com.feponiel.agora.core.resources.Result;
-import com.feponiel.agora.core.types.Either;
 import com.feponiel.agora.core.valueobjects.UniqueEntityId;
 import com.feponiel.agora.domain.forum.application.providers.EncrypterProvider;
 import com.feponiel.agora.domain.forum.application.providers.IdProvider;
@@ -22,16 +20,16 @@ public class RegisterMember {
   private final IdProvider idProvider;
   private final EncrypterProvider encrypterProvider;
 
-  public Either<MemberAlreadyExistsException, Member> execute(String name, String username, String email, String password) {
+  public Member execute(String name, String username, String email, String password) throws MemberAlreadyExistsException {
     Optional<Member> memberWithSameUsername = membersRepository.findByUsername(username);
     Optional<Member> memberWithSameEmail = membersRepository.findByEmail(email);
 
     if (memberWithSameUsername.isPresent()) {
-      return Result.left(new MemberAlreadyExistsException("username"));
+      throw new MemberAlreadyExistsException("username");
     }
 
     if (memberWithSameEmail.isPresent()) {
-      return Result.left(new MemberAlreadyExistsException("email"));
+      throw new MemberAlreadyExistsException("email");
     }
 
     Member member = Member.create()
@@ -44,6 +42,6 @@ public class RegisterMember {
     
     this.membersRepository.create(member);
 
-    return Result.right(member);
+    return member;
   }
 }
