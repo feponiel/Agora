@@ -12,7 +12,7 @@ import com.feponiel.agora.domain.forum.application.providers.IdProvider;
 import com.feponiel.agora.domain.forum.application.usecases.RegisterMember;
 import com.feponiel.agora.domain.forum.business.entities.Member;
 import com.feponiel.agora.infrastructure.http.payloads.CreateAccountPayload;
-import com.feponiel.agora.infrastructure.utils.HttpLocationBuilder;
+import com.feponiel.agora.infrastructure.http.utils.HttpLocationBuilder;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
