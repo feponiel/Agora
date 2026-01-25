@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.feponiel.agora.domain.forum.application.providers.IdProvider;
 import com.feponiel.agora.domain.forum.application.usecases.RegisterMember;
+import com.feponiel.agora.domain.forum.business.entities.Member;
 import com.feponiel.agora.infrastructure.http.payloads.CreateAccountPayload;
 import com.feponiel.agora.infrastructure.utils.HttpLocationBuilder;
 
@@ -28,7 +29,7 @@ public class CreateAccount {
 
   @PostMapping
   public ResponseEntity<?> handle(@RequestBody @Valid CreateAccountPayload payload) {
-    final var member = this.registerMember.execute(
+    final Member member = this.registerMember.execute(
       payload.getName(),
       payload.getUsername(),
       payload.getEmail(),
